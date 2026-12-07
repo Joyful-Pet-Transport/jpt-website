@@ -11,11 +11,13 @@ import { api } from "@/convex/_generated/api";
 import z from "zod";
 import BodyText from "../elements/text/BodyText";
 import Loader from "../elements/loader/Loader";
+import { useRouter } from "next/navigation";
 
 type ContactUsFormValues = z.infer<typeof ContactUsFormSchema>;
 
 const ContactUsCard: FC = () => {
   const mobile = useIsMobile();
+  const router = useRouter();
   const [loading, setLoading] = useState<boolean>(false);
   const [submitSuccess, setSubmitSuccess] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string>("");
@@ -54,10 +56,9 @@ const ContactUsCard: FC = () => {
       });
 
       reset();
-      setSubmitSuccess(true);
-      setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 5000);
+      document.cookie =
+        "form_submitted=inquiry; path=/; max-age=60; SameSite=Lax";
+      window.location.href = "/thank-you";
     } catch (error) {
       setSubmitError("Failed to send message. Please try again.");
       console.error("Form submission error:", error);
