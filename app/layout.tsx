@@ -14,6 +14,7 @@ import JsonLd from "@/components/layouts/JsonLd";
 import { localBusinessJsonLd } from "@/utils/config/structuredData";
 import GoogleAdsTag from "@/components/layouts/GoogleAdsTag";
 import GoogleTagManager from "@/components/layouts/GoogleTagManager";
+import OpenAIPixel from "@/components/layouts/OpenAIPixel";
 
 const poppinsFont = Poppins({
   variable: "--font-poppins",
@@ -92,6 +93,7 @@ const RootLayout: FC<PropsWithChildren> = ({ children }) => {
           <GoogleTagManager />
           <GoogleAnalytics />
           <GoogleAdsTag />
+          <OpenAIPixel />
           <JsonLd data={localBusinessJsonLd} />
           <ClientLayout>{children}</ClientLayout>
         </body>
