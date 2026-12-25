@@ -4,6 +4,7 @@ import { getCodes } from "country-list";
 import type { Option } from "@/components/elements/input/SelectInput/Options";
 import { countryOptions } from "./countries";
 
+
 // "PH" -> "+63"
 export function getDialCode(countryCode: string) {
   try {
