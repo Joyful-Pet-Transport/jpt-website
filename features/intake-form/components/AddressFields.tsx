@@ -2,11 +2,11 @@
 
 import { FC } from "react";
 import { useWatch } from "react-hook-form";
-import SelectFormInput from "@/components/elements/input/SelectInput/SelectFormInput";
-import ResetOnChange from "@/components/forms/ResetOnChange";
-import { usStateOptions } from "@/lib/usStates";
 import PhAddressFields from "./PhAddressFields";
-import FormInput from "@/components/elements/input/TextInput/FormInput";
+import ResetOnChange from "./ResetOnChange";
+import { usStateOptions } from "../lib/usStates";
+import FormInput from "../inputs/TextInput/FormInput";
+import SelectFormInput from "../inputs/SelectInput/SelectFormInput";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Control = any;

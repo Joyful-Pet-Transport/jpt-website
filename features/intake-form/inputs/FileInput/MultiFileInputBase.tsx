@@ -2,8 +2,8 @@
 
 import { ChangeEvent, FC, useRef, useState } from "react";
 import { PlusIcon } from "lucide-react";
-import BodyText from "../../text/BodyText";
 import FileTile from "./FileTile";
+import BodyText from "@/components/elements/text/BodyText";
 
 export type MultiFileInputBaseProps = {
   label: string;
