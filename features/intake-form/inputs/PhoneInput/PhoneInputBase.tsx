@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import BodyText from "@/components/elements/text/BodyText";
-import SearchableSelect from "../SelectInput/components/SearchableSelect";
+import SearchableSelect from "@/features/intake-form/inputs/SelectInput/components/SearchableSelect";
 import {
   BaseInputClass,
   baseInputValidationClass,
@@ -14,7 +14,7 @@ import {
 } from "@/features/intake-form/lib/dialCodes";
 import { PhoneIcon } from "lucide-react";
 import Image from "next/image";
-import { cn } from "@/features/intake-form/lib/utils";
+import { cn } from "@/lib/utils";
 
 export type PhoneInputBaseProps = {
   label: string;

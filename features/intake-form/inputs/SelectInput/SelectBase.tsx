@@ -17,8 +17,8 @@ import {
   baseInputDisabledClass,
 } from "../InputClass";
 import { LabeledOption, Option } from "./Options";
-import MultiSelectDropdown from "./components/MultiSelectDropdown";
-import SearchableSelect from "./components/SearchableSelect";
+import MultiSelectDropdown from "@/features/intake-form/inputs/SelectInput/components/MultiSelectDropdown";
+import SearchableSelect from "@/features/intake-form/inputs/SelectInput/components/SearchableSelect";
 import BodyText from "@/components/elements/text/BodyText";
 
 export type SelectType = "default" | "multi";

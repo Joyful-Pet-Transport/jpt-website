@@ -1,5 +1,5 @@
 import { FC, ChangeEvent } from "react";
-import { cn } from "@/features/intake-form/lib/utils";
+import { cn } from "@/lib/utils";
 import {
   BaseInputClass,
   baseInputValidationClass,

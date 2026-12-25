@@ -2,7 +2,7 @@ import { getCountryCallingCode } from "libphonenumber-js";
 import type { CountryCode } from "libphonenumber-js";
 import { getCodes } from "country-list";
 import type { Option } from "@/components/elements/input/SelectInput/Options";
-import { countryOptions } from "./countries";
+import { countryOptions } from "@/features/intake-form/lib/countries";
 
 
 // "PH" -> "+63"

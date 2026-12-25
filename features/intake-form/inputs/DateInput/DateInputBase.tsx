@@ -9,8 +9,8 @@ import {
   baseInputValidationClass,
   baseInputDisabledClass,
 } from "../InputClass";
-import CalendarPicker from "./components/CalendarPicker";
-import CalendarRangePicker from "./components/CalendarRangePicker";
+import CalendarPicker from "@/features/intake-form/inputs/DateInput/components/CalendarPicker";
+import CalendarRangePicker from "@/features/intake-form/inputs/DateInput/components/CalendarRangePicker";
 
 export type DateInputType = "specific" | "range";
 
