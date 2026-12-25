@@ -1,9 +1,11 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import { authTables } from "@convex-dev/auth/server";
+import { intakeTables } from "./intake/tables";
 
 export default defineSchema({
   ...authTables,
+  ...intakeTables,
 
   users: defineTable({
     name: v.optional(v.string()),
