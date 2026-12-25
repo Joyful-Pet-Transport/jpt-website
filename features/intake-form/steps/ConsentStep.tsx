@@ -1,7 +1,7 @@
 "use client";
 
-import BodyText from "@/components/elements/text/BodyText";
 import DynamicButton from "@/components/elements/button/DynamicButton";
+import BodyText from "@/components/elements/text/BodyText";
 import Heading from "@/components/elements/text/Heading";
 
 export default function ConsentStep({ onNext }: { onNext: () => void }) {
