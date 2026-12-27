@@ -11,5 +11,8 @@ export const intakeTables = {
         expires_at: v.number(),
         submitted_at: v.optional(v.number()),
         answers: v.optional(v.any()),
+        created_by: v.optional(v.id("users")),
+        agent_id: v.optional(v.id("users")),
+        label: v.optional(v.string()),
   }).index("by_token", ["token"]),
 };
