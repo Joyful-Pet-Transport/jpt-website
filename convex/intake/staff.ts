@@ -1,4 +1,4 @@
-import { mutation } from "../_generated/server";
+import { mutation, query } from "../_generated/server";
 import { v } from "convex/values";
 import { requireStaff } from "./access";
 
@@ -39,3 +39,36 @@ export const generateLink = mutation({
     return token;
   },
 });
+
+export const listLinks = query({
+    args: {},
+    handler: async (ctx) => {
+      const { user, role } = await requireStaff(ctx);
+  
+      const rows =
+        role.slug === "admin"
+          ? await ctx.db.query("intake_forms").order("desc").take(100)
+          : await ctx.db
+              .query("intake_forms")
+              .withIndex("by_agent", (q) => q.eq("agent_id", user._id))
+              .order("desc")
+              .take(100);
+  
+      return await Promise.all(
+        rows.map(async (row) => {
+          const agent = row.agent_id ? await ctx.db.get(row.agent_id) : null;
+          return {
+            _id: row._id,
+            token: row.token,
+            label: row.label ?? null,
+            form_type: row.form_type,
+            status: row.status,
+            sent_at: row.sent_at,
+            expires_at: row.expires_at,
+            submitted_at: row.submitted_at ?? null,
+            agent_name: agent?.name ?? null,
+          };
+        }),
+      );
+    },
+  });

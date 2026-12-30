@@ -14,5 +14,6 @@ export const intakeTables = {
         created_by: v.optional(v.id("users")),
         agent_id: v.optional(v.id("users")),
         label: v.optional(v.string()),
-  }).index("by_token", ["token"]),
+  }).index("by_token", ["token"])
+    .index("by_agent", ["agent_id"]),
 };
