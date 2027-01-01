@@ -1,9 +1,12 @@
 "use client";
 
 import { FC, useState, useId } from "react";
-import { LabeledOption, Option } from "../SelectInput/Options";
 import { cn } from "@/lib/utils";
 import BodyText from "@/components/elements/text/BodyText";
+import {
+  LabeledOption,
+  Option,
+} from "@/components/elements/input/SelectInput/Options";
 
 export type RadioDirection = "vertical" | "horizontal";
 
