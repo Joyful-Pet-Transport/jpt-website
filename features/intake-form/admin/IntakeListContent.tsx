@@ -1,10 +1,12 @@
 "use client";
 
 import WhiteCard from "@/components/card/WhiteCard";
+import DynamicButton from "@/components/elements/button/DynamicButton";
+import InputBase from "@/components/elements/input/TextInput/InputBase";
 import BodyText from "@/components/elements/text/BodyText";
 import DashboardHeading from "@/components/elements/text/DashboardHeading";
 import { api } from "@/convex/_generated/api";
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import dayjs from "dayjs";
 import { useState } from "react";
@@ -51,6 +53,26 @@ const IntakeListContent = () => {
   const links = useQuery(api.intake.staff.listLinks);
   const [filter, setFilter] = useState<Filter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [label, setLabel] = useState("");
+  const generateLink = useMutation(api.intake.staff.generateLink);
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleGenerate = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    setError(null);
+    try {
+      await generateLink({ form_type: "export", label });
+      setLabel("");
+      setIsOpen(false);
+    } catch {
+      setError("Could not create the link. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const visibleLinks = links?.filter(
     (row) => filter === "all" || getDisplayStatus(row) === filter,
@@ -69,21 +91,58 @@ const IntakeListContent = () => {
 
   return (
     <DashboardHeading title="Client intake forms">
-      <div className="flex flex-wrap gap-2">
-        {TABS.map((tab) => (
+      <div className="flex flew-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {TABS.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFilter(tab.key)}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-all ${
+                filter === tab.key
+                  ? "border-[#17528A] bg-[#17528A] text-white"
+                  : "border-blue-200 bg-white text-blue-700 hover:bg-blue-50"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="relative">
           <button
-            key={tab.key}
             type="button"
-            onClick={() => setFilter(tab.key)}
-            className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-all ${
-              filter === tab.key
-                ? "border-[#17528A] bg-[#17528A] text-white"
-                : "border-blue-200 bg-white text-blue-700 hover:bg-blue-50"
+            onClick={() => setIsOpen((open) => !open)}
+            className={`rounded-lg border px-4 py-1 text-xs font-semibold uppercase tracking-wide transition-all ${
+              isOpen
+                ? "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                : "border-[#17528A] bg-[#17528A] text-white hover:bg-[#17528A]/90"
             }`}
           >
-            {tab.label}
+            {isOpen ? "Close" : "Generate Link"}
           </button>
-        ))}
+          {isOpen && (
+            <div className="absolute right-0 top-full z-20 mt-2 w-80 max-w-[90vw]">
+              <WhiteCard>
+                <InputBase
+                  label="Label (optional)"
+                  placeholder="Pet's Name → Destination"
+                  widthFull
+                  value={label}
+                  onChange={setLabel}
+                ></InputBase>
+                <BodyText size="xsmall">You typed: {label}</BodyText>
+                {error && (
+                  <BodyText size="xsmall" textColor="text-red-500">
+                    {error}
+                  </BodyText>
+                )}
+                <DynamicButton onPress={handleGenerate}>
+                  {isSaving ? "Creating..." : "Generate"}
+                </DynamicButton>
+              </WhiteCard>
+            </div>
+          )}
+        </div>
       </div>
 
       <WhiteCard className="space-y-3">
