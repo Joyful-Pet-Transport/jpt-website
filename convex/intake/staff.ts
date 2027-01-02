@@ -40,6 +40,7 @@ export const generateLink = mutation({
   },
 });
 
+
 export const listLinks = query({
     args: {},
     handler: async (ctx) => {
@@ -57,6 +58,7 @@ export const listLinks = query({
       return await Promise.all(
         rows.map(async (row) => {
           const agent = row.agent_id ? await ctx.db.get(row.agent_id) : null;
+          const answers = row.answers as Answers | undefined;
           return {
             _id: row._id,
             token: row.token,
@@ -67,8 +69,60 @@ export const listLinks = query({
             expires_at: row.expires_at,
             submitted_at: row.submitted_at ?? null,
             agent_name: agent?.name ?? null,
+            owner_name: answers?.owner?.owner_name ?? null,
+            destination_country: answers?.travel?.destination_country ?? null,
+            travel_date:
+              answers?.travel?.flight_date ||
+              answers?.travel?.estimated_travel_date ||
+              null,
+            pets: (answers?.pets ?? []).map((p) => ({
+              name: p.pet_name ?? "",
+              species: p.pet_species ?? "",
+            })),
           };
         }),
       );
     },
   });
+
+  type Answers = {
+    owner?: { owner_name?: string };
+    travel?: {
+      destination_country?: string;
+      flight_date?: string;
+      estimated_travel_date?: string;
+    };
+    pets?: { pet_name?: string; pet_species?: string }[];
+  };
+
+
+export const getSubmission = query({
+  args: { 
+    id: v.id("intake_forms"), 
+  },
+  handler: async (ctx, args) => {
+    const { user, role } = await requireStaff(ctx);
+    const row = await ctx.db.get(args.id);
+    if (!row) {
+      throw new Error("Not found");
+    }
+
+    if (role.slug !== "admin" && row.agent_id !== user._id){
+      throw new Error("Not allowed");
+    }
+
+    const agent = row.agent_id ? await ctx.db.get(row.agent_id) : null;
+    return {
+      _id: row._id,
+      label: row.label ?? null,
+      form_type: row.form_type,
+            status: row.status,
+            sent_at: row.sent_at,
+            expires_at: row.expires_at,
+            submitted_at: row.submitted_at ?? null,
+            agent_name: agent?.name ?? null,
+    }
+  }
+
+  
+})
