@@ -116,13 +116,12 @@ export const getSubmission = query({
       _id: row._id,
       label: row.label ?? null,
       form_type: row.form_type,
-            status: row.status,
-            sent_at: row.sent_at,
-            expires_at: row.expires_at,
-            submitted_at: row.submitted_at ?? null,
-            agent_name: agent?.name ?? null,
-    }
+      status: row.status,
+      sent_at: row.sent_at,
+      expires_at: row.expires_at,
+      submitted_at: row.submitted_at ?? null,
+      agent_name: agent?.name ?? null,
+      answers: row.answers ?? null,
+    };
   }
-
-  
-})
+});
