@@ -9,6 +9,7 @@ import { api } from "@/convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import dayjs from "dayjs";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type LinkRow = FunctionReturnType<typeof api.intake.staff.listLinks>[number];
@@ -58,6 +59,7 @@ const IntakeListContent = () => {
   const generateLink = useMutation(api.intake.staff.generateLink);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const handleGenerate = async () => {
     if (isSaving) return;
@@ -206,6 +208,16 @@ const IntakeListContent = () => {
                     className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-700 transition-all hover:bg-blue-50"
                   >
                     {copiedId === row._id ? "Copied ✓" : "Copy link"}
+                  </button>
+                )}
+                {(displayStatus === "submitted" ||
+                  displayStatus === "reviewed") && (
+                  <button
+                    type="button"
+                    onClick={() => router.push(`/dashboard/intake/${row._id}`)}
+                    className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-700 transition-all hover:bg-blue-50"
+                  >
+                    View
                   </button>
                 )}
               </div>
